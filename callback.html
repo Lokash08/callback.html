@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Callback, Promise & Async/Await Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      color: #333;
+      padding: 20px;
+    }
+    h2 {
+      color: #007bff;
+    }
+    .output {
+      background: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      margin-top: 10px;
+    }
+    .success { color: green; }
+    .error { color: red; }
+  </style>
+</head>
+<body>
+  <h2>Callback, Promise, and Async/Await Example</h2>
+  <div id="output" class="output"></div>
+
+  <script>
+    const outputDiv = document.getElementById("output");
+
+    // Helper to display messages on the page
+    function showMessage(message, type = "") {
+      const p = document.createElement("p");
+      if (type === "success") p.classList.add("success");
+      if (type === "error") p.classList.add("error");
+      p.textContent = message;
+      outputDiv.appendChild(p);
+    }
+
+    // 1️⃣ Function that accepts a callback
+    function greetUser(name, callback) {
+      showMessage("Processing...");
+      callback(name);
+    }
+
+    function sayHello(name) {
+      showMessage(`Hello, ${name}!`, "success");
+    }
+
+    greetUser("loga", sayHello);
+
+    // 2️⃣ Create a Promise that resolves or rejects
+    function checkNumber(num) {
+      return new Promise((resolve, reject) => {
+        if (num % 2 === 0) {
+          resolve("✅ Even number");
+        } else {
+          reject("❌ Odd number");
+        }
+      });
+    }
+
+    // 3️⃣ Handle Promise using then() and catch()
+    checkNumber(4)
+      .then((message) => showMessage("Then/Catch: " + message, "success"))
+      .catch((error) => showMessage("Then/Catch: " + error, "error"));
+
+    checkNumber(5)
+      .then((message) => showMessage("Then/Catch: " + message, "success"))
+      .catch((error) => showMessage("Then/Catch: " + error, "error"));
+
+    // 4️⃣ Rewrite using async/await
+    async function verifyNumber(num) {
+      try {
+        const result = await checkNumber(num);
+        showMessage("Async/Await: " + result, "success");
+      } catch (error) {
+        showMessage("Async/Await: " + error, "error");
+      }
+    }
+
+    verifyNumber(6);
+    verifyNumber(7);
+  </script>
+</body>
+</html>
